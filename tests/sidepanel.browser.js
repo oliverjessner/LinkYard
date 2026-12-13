@@ -189,6 +189,52 @@ async function openProjectAction(page, label) {
   await page.getByRole('menuitem', { name: label, exact: true }).click();
 }
 
+test('first-run guidance and project search fit narrow and wide panels', async ({ page, app }) => {
+  async function checkLayout(section) {
+    await expect(section).toBeVisible();
+    for (const width of [260, 360, 440]) {
+      await page.setViewportSize({ width, height: 980 });
+      await expect(section).toBeInViewport({ ratio: 1 });
+      const clipped = await section.evaluate((root) => {
+        const nodes = [document.documentElement, document.body, root, ...root.querySelectorAll('h2, h3, p, label, button, .dialog-body')];
+        return nodes.filter((node) => node.scrollWidth > node.clientWidth + 1 || node.scrollHeight > node.clientHeight + 1)
+          .map((node) => node.id || node.className || node.tagName);
+      });
+      expect(clipped, `Clipped guidance at ${width}px`).toEqual([]);
+    }
+  }
+
+  await app.load();
+  const welcome = page.locator('#welcome');
+  await expect(welcome).toContainText(/article.*interview.*analysis/);
+  await expect(welcome).toContainText('Add to LinkYard');
+  await checkLayout(welcome);
+  await page.getByRole('button', { name: 'About LinkYard' }).click();
+  await checkLayout(page.getByRole('dialog', { name: 'About LinkYard' }));
+  await escapeDialog(page);
+  await welcome.getByRole('button', { name: 'Create project' }).click();
+  await checkLayout(page.getByRole('dialog', { name: 'New project' }));
+  await page.getByRole('textbox', { name: 'Name' }).fill('Vienna rents');
+  await submitDialog(page, 'Create');
+
+  const empty = page.locator('#empty-links');
+  await expect(empty).toContainText(/Right-click.*URL/);
+  await checkLayout(empty);
+  await empty.getByRole('button', { name: 'Enter URL' }).click();
+  await page.getByRole('textbox', { name: 'URL' }).fill('https://example.test/rents');
+  await submitDialog(page, 'Add');
+  const search = page.getByRole('searchbox', { name: 'Search links' });
+  const status = page.getByRole('tabpanel').getByRole('status');
+  await expect(search).toHaveAccessibleDescription(/this project.*page where you found/);
+  await search.fill('rents');
+  await expect(status).toHaveText('1 matching link in Vienna rents');
+  await expect(page.locator('#list-summary')).toHaveText('1 OF 1 LINK');
+  await search.fill('unrelated');
+  await expect(status).toHaveText('0 matching links in Vienna rents');
+  await expect(page.locator('#no-results')).toContainText('this project');
+  await checkLayout(page.locator('#no-results'));
+});
+
 test('projects and links persist through create, deduplication, search, rename and deletion', async ({ page, app }) => {
   await app.load();
   await expect(page.locator('#welcome')).toBeVisible();
@@ -303,7 +349,7 @@ test('navigation keeps creation actions beside their context and search independ
   await expect(page.getByText(/Export all/)).toHaveCount(0);
   await about.click();
   await expect(page.getByRole('dialog', { name: 'About LinkYard', exact: true })).toBeVisible();
-  await expect(page.getByRole('dialog')).toContainText('stores links in local Chrome storage');
+  await expect(page.getByRole('dialog')).toContainText('Your projects stay in this Chrome profile.');
   await expect(page.getByRole('dialog').getByRole('link', { name: 'Oliver Jessner', exact: true })).toHaveAttribute('href', 'https://oliverjessner.at');
   await submitDialog(page, 'Got it');
   await expect(about).toBeFocused();
@@ -646,7 +692,7 @@ test('Collect external links reports empty and limited collections without claim
     sourceUrl: 'https://source.test/research', links: [{ url: 'https://new.test/article' }], truncated: true,
   }));
   await collect.click();
-  await expect(page.locator('.oj-toast-message').last()).toHaveText('Added 1 external link to Research. Collection limit reached; some links were left out.');
+  await expect(page.locator('.oj-toast-message').last()).toHaveText('Added 1 external link to Research. Collection limit reached. Some links were left out.');
 });
 
 test('page extractor reads actual anchors, resolves base URLs and excludes internal, unsafe and frame links', async ({ page }) => {

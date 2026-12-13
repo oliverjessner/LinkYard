@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { mkdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { chromium, expect } from '@playwright/test';
 import { createProject, setActiveProject } from '../src/services/project-service.js';
 import { addLink } from '../src/services/link-service.js';
@@ -8,27 +9,27 @@ import { addLink } from '../src/services/link-service.js';
 const root = path.resolve(import.meta.dirname, '..');
 const manifest = JSON.parse(await readFile(path.join(root, 'manifest.json'), 'utf8'));
 const output = path.join(root, 'screenshots');
-const now = new Date('2026-06-22T12:00:00Z');
+const now = new Date('2026-12-10T12:00:00Z');
 const minutesAgo = (minutes) => new Date(now.getTime() - minutes * 60_000).toISOString();
 
 function demoWorkspace() {
   let data = { projects: [], links: [], settings: {} };
-  for (const name of ['Research', 'Reading']) {
+  for (const name of ['Housing', 'Interview']) {
     data = createProject(data, name, { id: name, now: minutesAgo(6000) }).workspace;
   }
   const examples = [
-    ['Research', 'Our World in Data', 'https://ourworldindata.org/', 4],
-    ['Research', 'World Bank Open Data', 'https://data.worldbank.org/', 18],
-    ['Research', 'Eurostat', 'https://ec.europa.eu/eurostat', 60],
-    ['Research', 'Open Data Österreich', 'https://www.data.gv.at/', 135],
-    ['Research', 'Vienna in figures', 'https://www.wien.gv.at/statistik/', 1520],
-    ['Reading', 'Data Journalism Handbook', 'https://datajournalism.com/read/handbook', 2900],
-    ['Reading', 'Observable', 'https://observablehq.com/', 4200],
+    ['Housing', 'Austrian rents, Q2 2026', 'https://www.statistik.at/fileadmin/announcement/2026/09/20260908Wohnen2026Q2EN.pdf', 4],
+    ['Housing', 'Vienna in Figures', 'https://www.wien.gv.at/en/administration/statistics-vienna-in-figures', 18],
+    ['Housing', 'Housing costs in Austria', 'https://www.statistik.at/en/statistics/population-and-society/housing/housing-costs', 60],
+    ['Housing', 'Eurostat housing dashboard', 'https://ec.europa.eu/eurostat/cache/dashboard/housing/', 135],
+    ['Housing', 'OECD Affordable Housing Database', 'https://www.oecd.org/en/data/datasets/oecd-affordable-housing-database.html', 1520],
+    ['Interview', 'Vienna in Figures', 'https://www.wien.gv.at/en/administration/statistics-vienna-in-figures', 2900],
+    ['Interview', 'Benchmark rents', 'https://www.statistik.at/en/statistics/population-and-society/housing/benchmark-rent-and-category-rent.html', 4200],
   ];
   for (const [project, title, url, minutes] of examples) {
     data = addLink(data, project, { title, url }, { now: minutesAgo(minutes) }).workspace;
   }
-  return setActiveProject(data, 'Research');
+  return setActiveProject(data, 'Housing');
 }
 
 // An empty userDataDir creates a disposable profile for this unpacked extension.
@@ -75,15 +76,15 @@ try {
   await expect(links).toHaveCount(5);
   await expect(links.last()).toBeInViewport({ ratio: 1 });
   await capture('project');
-  await page.locator('#search').fill('data');
-  await expect(links).toHaveCount(3);
-  await capture('search');
-  await page.locator('#search').clear();
-  await expect(links).toHaveCount(5);
   await page.locator('#project-menu').click();
   await expect(page.getByRole('menu')).toBeVisible();
+  await page.keyboard.press('c');
+  await expect(page.getByRole('menuitem', { name: 'Copy all links' })).toBeFocused();
   await capture('project-actions');
   await page.keyboard.press('Escape');
+  await page.locator('#search').fill('Austria');
+  await expect(links).toHaveCount(2);
+  await capture('search');
   await page.locator('#about-linkyard').click();
   await expect(page.getByRole('dialog', { name: 'About LinkYard' })).toBeVisible();
   await capture('about');
@@ -95,6 +96,31 @@ try {
   await expect(links).toHaveCount(5);
   await expect(page.locator('html')).toHaveAttribute('data-oj-theme', 'light');
   await capture('project-light');
+
+  // Render the captions with the same panel captures used in the README.
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(pathToFileURL(path.join(root, 'scripts/store-screenshots.html')).href);
+  await page.evaluate(() => document.fonts.ready);
+  await mkdir(path.join(output, 'store'), { recursive: true });
+  const slides = page.locator('section');
+  await expect(slides).toHaveCount(3);
+  for (const slide of await slides.all()) {
+    const name = await slide.getAttribute('id');
+    const file = path.join(output, 'store', `${name}.png`);
+    const panelImage = slide.locator('img');
+    await panelImage.evaluate((image) => image.decode());
+    const panelBounds = await panelImage.boundingBox();
+    for (const text of await slide.locator('h1, p').all()) {
+      const bounds = await text.boundingBox();
+      assert.ok(bounds.x + bounds.width <= panelBounds.x, `${name} copy overlaps the panel`);
+    }
+    const png = await slide.screenshot({ path: file, scale: 'css' });
+    assert.equal(png.readUInt32BE(16), 1280);
+    assert.equal(png.readUInt32BE(20), 800);
+    assert.equal(png[25], 2, 'Store screenshots must be RGB without alpha');
+    console.info(path.relative(root, file));
+  }
+  assert.deepEqual(errors, []);
 } finally {
   await context.close();
 }

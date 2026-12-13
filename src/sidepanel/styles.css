@@ -35,7 +35,9 @@ main > .empty-state { overflow-y: auto; }
 .link-source { overflow: hidden; text-overflow: ellipsis; }
 .empty-state { margin: var(--oj-space-5) auto; max-width: 340px; }
 .empty-symbol { display: flex; justify-content: center; align-items: center; width: var(--oj-space-12); height: var(--oj-space-12); border-radius: var(--oj-radius-lg); background: var(--oj-accent-soft); color: var(--oj-accent-text); }
+.empty-state h2, .project-empty h3, .empty-state p, .project-empty p { text-wrap: balance; }
 .workflow-hint { margin-top: var(--oj-space-3); }
+.workflow-hint strong { white-space: nowrap; }
 .project-empty { margin-top: var(--oj-space-4); }
 .app-footer { display: flex; flex-shrink: 0; flex-wrap: wrap; align-items: center; gap: var(--oj-space-3); padding: var(--oj-space-4) var(--oj-space-5); border-top: 1px solid var(--oj-border-subtle); }
 .footer-note { margin-left: auto; }
