@@ -1,6 +1,6 @@
 # LinkYard Privacy Policy
 
-Last updated: October 19, 2026
+Last updated December 13, 2026
 
 LinkYard is a Chrome extension for collecting and organizing web links into projects. It processes your collections locally in your Chrome profile. No account is required, and LinkYard does not upload your collections to the developer or an external server.
 
@@ -61,7 +61,9 @@ LinkYard does not sell, share or transmit your stored collections to the develop
 
 When you open a saved link or the developer's website, Chrome navigates to that website. The destination receives the normal information associated with your browser visit and handles it under its own privacy policy. LinkYard does not send your project or collection along with that navigation.
 
-When you choose **Copy URL**, the selected URL is placed on your system clipboard. LinkYard does not read the clipboard. When you export a project or your workspace, a JSON or TXT file is generated locally and saved to your chosen download location. These files contain collection data, including source information where present. You control any subsequent sharing or backup of those files.
+**Copy URL** places the selected URL on your system clipboard. **Copy all links** copies all URLs in the selected project, including any hidden by your search. LinkYard does not read the clipboard.
+
+When you export a project, LinkYard generates a JSON or TXT file locally and saves it to your chosen download location. JSON includes source information where present. TXT contains only URLs. You control any subsequent sharing or backup of those files.
 
 This policy covers the LinkYard extension. Chrome, the Chrome Web Store, websites you visit and services you use to store or share exported files have their own privacy practices.
 

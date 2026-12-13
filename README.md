@@ -38,6 +38,8 @@ Right-click a link to save it to your current project, choose another project un
 
 Project tabs show link counts and keep separate topics within reach, with the newest links listed first. Search the selected project, give links recognizable names, move them between projects, or choose **Open all links** from the project menu to revisit the whole collection.
 
+Choose **Copy all links** from the project menu to copy every URL in the selected project, one per line, newest first. The list includes links hidden by the current search.
+
 ## Collect external links from a page
 
 Click **Collect external links** to save links pointing to other websites from the current page into the selected project, keeping link text and source information where available. Duplicates are skipped. Collection requires page access and is unavailable on Chrome settings, the Web Store and other protected pages.
