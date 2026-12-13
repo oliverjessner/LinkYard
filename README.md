@@ -98,10 +98,6 @@ Click **LinkYard** at the top of the panel to open **About LinkYard**. Turn on *
   </p>
 </details>
 
-## Browser screenshots
-
-After `npm ci` and `npx playwright install chromium`, run `npm run screenshots`. Chromium loads the unpacked extension in a temporary profile with sample research projects. Each run replaces the seven [panel images](screenshots/) and the [three Store screenshots and wide banner](screenshots/store/) at the same paths. The README uses the [small Store tile](src/assets/marketing/linkyard-promo-440x280.png) on narrow screens. See the [listing text and screenshot order](docs/linkyard-product-copy.md).
-
 ## Changelog
 
 See the [changelog](docs/changelog.md) for release notes and changes.
