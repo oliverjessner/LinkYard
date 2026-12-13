@@ -57,6 +57,10 @@ Your projects and links stay in your Chrome profile, with no account, cloud sync
 - Writers and students gathering reading lists.
 - Professionals comparing products, services or competitors.
 
+## Browser screenshots
+
+Run `npm ci`, `npx playwright install chromium` and `npm run screenshots` to capture the side panel in Chromium. The script loads the unpacked extension in a temporary profile with sample projects and writes PNGs to `screenshots/<version>/`. It leaves your Chrome profile untouched.
+
 ## Changelog
 
 See the [changelog](docs/changelog.md) for release notes and changes.
