@@ -7,7 +7,7 @@ import { createModal } from '../components/modal.js';
 import { createToast } from '../components/toast.js';
 import { element, icon } from '../components/dom.js';
 import { getLinksForProject } from '../services/link-service.js';
-import { createExportService } from '../services/export-service.js';
+import { createExportService, serializeProjectToTxt } from '../services/export-service.js';
 import { downloadText } from '../utils/download.js';
 import { initTooltips } from '../vendor/oj-designsystem/index.js';
 
@@ -275,12 +275,25 @@ function start() {
     }
   }
 
+  async function copyAllLinks(project) {
+    const text = serializeProjectToTxt(project, state.links);
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      throw new Error('Could not copy links. Try again or export as TXT.');
+    }
+    toast('All links copied');
+  }
+
   function getProjectActions() {
     const project = activeProject();
     if (!project) return [];
+    const empty = !state.links.some((link) => link.projectId === project.id);
     return [
       { label: 'Rename project…', onSelect: () => renameProjectDialog(project) },
-      { label: 'Open all links', disabled: openingLinks || !state.links.some((link) => link.projectId === project.id), onSelect: () => run(() => openAllLinks(project)) },
+      { label: 'Open all links', disabled: openingLinks || empty, onSelect: () => run(() => openAllLinks(project)) },
+      { label: 'Copy all links', disabled: empty, onSelect: () => run(() => copyAllLinks(project)) },
       { separator: true },
       { label: 'Import TXT…', onSelect: () => importTxtDialog(project) },
       { separator: true }, { heading: 'Export project' },

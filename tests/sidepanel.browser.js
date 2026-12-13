@@ -336,6 +336,47 @@ test('navigation keeps creation actions beside their context and search independ
   expect(searchBounds.width).toBeCloseTo(panelBounds.width, 0);
 });
 
+test('Copy all links copies plain URLs in project order even when search hides links', async ({ page, app }) => {
+  await app.load({ projects: [
+    { name: 'Research', links: [
+      { url: 'https://research.test/first?view=1&lang=en#intro', title: 'First article', sourceUrl: 'https://source.test/' },
+      { url: 'http://research.test/second', title: 'Second article' },
+    ] },
+    { name: 'Other', links: [{ url: 'https://other.test/' }] },
+    { name: 'Empty' },
+  ] });
+  const before = await app.read();
+  await page.evaluate(() => {
+    window.__linkyardTest.writes = [];
+    navigator.clipboard.writeText = async (text) => { window.__linkyardTest.writes.push(text); };
+  });
+  const urls = await page.locator('#link-list a').evaluateAll((anchors) => anchors.map((a) => a.href));
+  expect(urls).toHaveLength(2);
+  await page.getByRole('searchbox').fill('Second article');
+  await expect(page.locator('#link-list > li')).toHaveCount(1);
+  await openProjectAction(page, 'Copy all links');
+  await expect(page.locator('.oj-toast-message')).toHaveText('All links copied');
+  await expect(page.locator('#project-menu')).toBeFocused();
+  expect(await app.read()).toEqual(before);
+  await page.getByRole('tab', { name: 'Other 1' }).click();
+  await openProjectAction(page, 'Copy all links');
+  await page.getByRole('tab', { name: 'Empty 0' }).click();
+  await page.locator('#project-menu').click();
+  await expect(page.getByRole('menuitem', { name: 'Copy all links' })).toBeDisabled();
+  expect(await page.evaluate(() => window.__linkyardTest.writes)).toEqual([urls.join('\n'), 'https://other.test/']);
+});
+
+test('Copy all links reports denied clipboard access without claiming success', async ({ page, app }) => {
+  await app.load({ projects: [{ name: 'Reading', links: [{ url: 'https://reading.test/' }] }] });
+  await page.evaluate(() => {
+    navigator.clipboard.writeText = async () => { throw new DOMException('Denied', 'NotAllowedError'); };
+  });
+  app.expectError('Could not copy links.');
+  await openProjectAction(page, 'Copy all links');
+  await expect(page.locator('.oj-toast-danger')).toContainText('Could not copy links. Try again or export as TXT.');
+  await expect(page.getByText('All links copied')).toHaveCount(0);
+});
+
 test('Open all links opens the whole selected project in background tabs one second apart', async ({ page, app }) => {
   await app.load({ projects: [
     { name: 'Research', links: [
