@@ -1,3 +1,7 @@
+# 0.3.0
+
+- Updated oj-designsystem to 1.0.1 and Playwright to 1.66.0. The packaged design system now follows the exact version in package-lock.json.
+
 # 0.2.5
 
 - Kept the header, project controls, search and link-list heading fixed while only project results scroll, and placed **Collect external links** beside **Add link**.

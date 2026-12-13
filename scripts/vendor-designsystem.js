@@ -6,10 +6,10 @@ import path from 'node:path';
 const root = path.resolve(import.meta.dirname, '..');
 const source = path.join(root, 'node_modules/oj-designsystem');
 const destination = path.join(root, 'src/vendor/oj-designsystem');
-const consumer = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
+const lock = JSON.parse(await readFile(path.join(root, 'package-lock.json'), 'utf8'));
 const pkg = JSON.parse(await readFile(path.join(source, 'package.json'), 'utf8'));
 assert.equal(pkg.name, 'oj-designsystem');
-assert.equal(consumer.dependencies?.[pkg.name], pkg.version, 'Pin oj-designsystem to its exact installed version.');
+assert.equal(lock.packages['node_modules/oj-designsystem'].version, pkg.version, 'Run npm ci to install the locked design system.');
 
 async function filesIn(directory, prefix = '') {
   const entries = await readdir(directory, { withFileTypes: true });

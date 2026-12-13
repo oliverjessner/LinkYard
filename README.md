@@ -28,8 +28,6 @@ Create a project for a story, topic or reading list, then save useful links from
 
 Install [LinkYard from the Chrome Web Store](https://chromewebstore.google.com/detail/linkyard/gjiooiibelbfndjihhkppkflbflopnpp) in desktop Chrome 116 or later on Windows, macOS or Linux. Pin LinkYard in Chrome's extensions menu, then click its toolbar icon to open the side panel and create your first project.
 
-The store currently offers version 0.2.3. TXT import and **Collect external links**, described below, are included in this repository's version 0.2.5.
-
 ## Save links while you browse
 
 Right-click a link to save it to your current project, choose another project under **Add to LinkYard**, or select **New Project…** to start a collection with that link. You can also paste a URL into **Add link** in the side panel.
@@ -42,11 +40,11 @@ Project tabs show link counts and keep separate topics within reach, with the ne
 
 ## Collect external links from a page
 
-In version 0.2.5, click **Collect external links** to save links pointing to other websites from the current page into the selected project, keeping link text and source information where available. Duplicates are skipped; collection requires page access and is unavailable on Chrome settings, the Web Store and other protected pages.
+Click **Collect external links** to save links pointing to other websites from the current page into the selected project, keeping link text and source information where available. Duplicates are skipped. Collection requires page access and is unavailable on Chrome settings, the Web Store and other protected pages.
 
 ## Import and export link lists
 
-In version 0.2.5, choose **Import TXT…** from the project menu to add a UTF-8 file containing one complete HTTP or HTTPS URL per line; files can contain up to 10,000 links and be up to 1 MB, with duplicates and invalid lines skipped. Export a project as JSON to retain link details, or as TXT for a URL-only list you can reuse elsewhere; imports accept TXT files only.
+Choose **Import TXT…** from the project menu to add a UTF-8 file containing one complete HTTP or HTTPS URL per line. Files can contain up to 10,000 links and be up to 1 MB, with duplicates and invalid lines skipped. Export a project as JSON to retain link details, or as TXT for a URL-only list you can reuse elsewhere.
 
 ## Keep your collections local
 
