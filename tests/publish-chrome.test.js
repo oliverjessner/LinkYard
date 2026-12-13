@@ -118,6 +118,7 @@ test('release ZIP preserves offline design-system assets and notices while exclu
   const metadata = JSON.parse(await readFile(path.join(directory, vendorPath, 'metadata.json'), 'utf8'));
   const expectedFiles = [...Object.keys(metadata.files), 'metadata.json'].map((file) => `${vendorPath}/${file}`).sort();
   assert.deepEqual(files.filter((file) => file.startsWith(`${vendorPath}/`)).sort(), expectedFiles);
+  assert.ok(files.includes(`${vendorPath}/theme-init.js`));
   assert.ok(expectedFiles.some((file) => /assets\/fonts\/comfortaa-latin-ext-.*\.woff2$/.test(file)));
   assert.ok(expectedFiles.includes(`${vendorPath}/assets/fontawesome/fa-solid-900.woff2`));
   assert.ok(expectedFiles.includes(`${vendorPath}/licenses/fontawesome-free-LICENSE.txt`));

@@ -853,6 +853,57 @@ test('project tabs activate with click, arrows and Home/End while retaining real
   await expect(page.locator('.oj-toast-danger')).toContainText('Selection rejected in browser regression.');
 });
 
+test('About switches the whole panel to light mode and remembers both choices across reloads', async ({ page, app }) => {
+  await page.setViewportSize({ width: 260, height: 540 });
+  await page.emulateMedia({ colorScheme: 'light' });
+  await app.load({ projects: [{ name: 'Research', links: [{ url: 'https://example.test/' }] }] });
+  const root = page.locator('html');
+  const about = page.getByRole('button', { name: 'About LinkYard' });
+  const toggle = page.getByRole('switch', { name: 'Light mode' });
+  const background = () => page.locator('body').evaluate((body) => getComputedStyle(body).backgroundColor);
+  const dark = await background();
+  const before = await app.read();
+  await expect(root).toHaveAttribute('data-oj-theme', 'dark');
+  await about.click();
+  await expect(toggle).not.toBeChecked();
+  await expect(toggle).toBeFocused();
+  await page.keyboard.press('Space');
+  await expect(toggle).toBeChecked();
+  await expect(root).toHaveAttribute('data-oj-theme', 'light');
+  await expect(root).toHaveCSS('color-scheme', 'light');
+  expect(await background()).not.toBe(dark);
+  expect(await page.getByRole('dialog').evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true);
+  await escapeDialog(page);
+  await expect(about).toBeFocused();
+  expect(await app.read()).toEqual(before);
+  await page.reload();
+  await expect(page.locator('#project-menu')).toBeVisible();
+  await expect(root).toHaveAttribute('data-oj-theme', 'light');
+  await about.click();
+  await expect(toggle).toBeChecked();
+  await page.getByText('Light mode', { exact: true }).click();
+  await expect(toggle).not.toBeChecked();
+  await submitDialog(page, 'Got it');
+  await expect(about).toBeFocused();
+  await page.reload();
+  await expect(root).toHaveAttribute('data-oj-theme', 'dark');
+  await expect(page.locator('body')).toHaveCSS('background-color', dark);
+});
+
+test('Light mode still works for the open panel when saving the preference fails', async ({ page, app }) => {
+  await app.load();
+  await page.evaluate(() => {
+    Storage.prototype.setItem = () => { throw new DOMException('Storage full', 'QuotaExceededError'); };
+  });
+  await page.locator('#about-linkyard').click();
+  await page.getByText('Light mode', { exact: true }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-oj-theme', 'light');
+  await expect(page.getByRole('dialog')).toContainText('This preference could not be saved.');
+  await expect(page.getByRole('dialog').getByRole('status')).toBeVisible();
+  await submitDialog(page, 'Got it');
+  await expect(page.locator('#welcome')).toBeVisible();
+});
+
 test('the header opens About, OJ menus support keyboard dismissal and duplicate moves keep the dialog actionable', async ({ page, app }) => {
   await app.load({ projects: [
     { name: 'Source', links: [{ url: 'https://example.test/shared', title: 'Shared article' }] },

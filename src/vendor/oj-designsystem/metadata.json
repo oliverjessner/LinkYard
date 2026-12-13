@@ -33,6 +33,7 @@
     "licenses/comfortaa-OFL.txt": "c89ab37b152eaa07dc5e8d100d6ffb968226a0c4988bdff16a97e73174e9c77c",
     "licenses/fontawesome-free-LICENSE.txt": "20c6f40715a567c97b80f6944beb8bb325835cab47ea7dcab89ee3b8e077eced",
     "licenses/jetbrains-mono-OFL.txt": "403581b69dac5cff4079205e01c6b467e56af449ecbd7247693ddb1baafa005b",
-    "styles.css": "159968660492b025eb944f8aa705db2a1c7d1d5681e8a699f478306337350389"
+    "styles.css": "159968660492b025eb944f8aa705db2a1c7d1d5681e8a699f478306337350389",
+    "theme-init.js": "e0390aa73c35dd65fd67bab6468f9562b1b411328b48cd87fb0fa9714658f1f4"
   }
 }

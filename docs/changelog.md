@@ -1,5 +1,6 @@
 # 0.3.0
 
+- Added a **Light mode** switch in **About LinkYard**. The panel opens in dark mode by default and remembers your choice locally.
 - Added **Copy all links** to the project menu. It copies one URL per line for the entire selected project, newest first, even during a search.
 - Added `npm run screenshots` to capture the unpacked extension in an isolated Chromium profile with sample links.
 - Updated oj-designsystem to 1.0.1 and Playwright to 1.66.0. The packaged design system now follows the exact version in package-lock.json.

@@ -9,10 +9,11 @@ import { element, icon } from '../components/dom.js';
 import { getLinksForProject } from '../services/link-service.js';
 import { createExportService, serializeProjectToTxt } from '../services/export-service.js';
 import { downloadText } from '../utils/download.js';
-import { initTooltips } from '../vendor/oj-designsystem/index.js';
+import { applyTheme, DEFAULT_THEME_STORAGE_KEY, initTheme, initTooltips } from '../vendor/oj-designsystem/index.js';
 
 function start() {
   const $ = (id) => document.getElementById(id);
+  const cleanupTheme = initTheme(document, { defaultTheme: 'dark' });
   const state = { projects: [], links: [], activeProjectId: null, searchQuery: '' };
   let committedActiveProjectId = null;
   let projectSelectionVersion = 0;
@@ -337,6 +338,29 @@ function start() {
   }
 
   function showAboutDialog() {
+    const content = document.createDocumentFragment();
+    const label = element('label', 'oj-switch');
+    const lightMode = element('input');
+    lightMode.id = 'light-mode';
+    lightMode.type = 'checkbox';
+    lightMode.setAttribute('role', 'switch');
+    lightMode.checked = document.documentElement.dataset.ojTheme === 'light';
+    const track = element('span', 'oj-switch-track');
+    track.setAttribute('aria-hidden', 'true');
+    label.append(lightMode, track, 'Light mode');
+    const warning = element('p', 'oj-helper oj-helper-error', 'This preference could not be saved. It will last until you close the panel.');
+    warning.setAttribute('role', 'status');
+    warning.hidden = true;
+    lightMode.addEventListener('change', () => {
+      const theme = lightMode.checked ? 'light' : 'dark';
+      applyTheme(document, { storageKey: null, defaultTheme: theme });
+      try {
+        localStorage.setItem(DEFAULT_THEME_STORAGE_KEY, theme);
+        warning.hidden = true;
+      } catch {
+        warning.hidden = false;
+      }
+    });
     const credit = element('p', 'dialog-description oj-muted', 'Created by ');
     const website = element('a', 'oj-link', 'Oliver Jessner');
     website.href = 'https://oliverjessner.at';
@@ -344,13 +368,20 @@ function start() {
     website.rel = 'noopener noreferrer';
     website.title = 'oliverjessner.at';
     credit.append(website);
+    content.append(label, warning, credit);
     modal.open({
       title: 'About LinkYard',
-      description: `Collect without breaking your browsing flow. LinkYard ${getVersion()} stores links in local Chrome storage. No account, tracking, analytics, external server or cloud sync. Exports are generated locally.`,
-      content: credit,
-      submitLabel: 'Got it', onSubmit: () => {},
+      description: `LinkYard ${getVersion()} stores links in local Chrome storage. No account, tracking or cloud sync.`,
+      content,
+      submitLabel: 'Got it',
     });
   }
+
+  function syncThemeSwitch(event) {
+    const toggle = $('light-mode');
+    if (toggle) toggle.checked = event.detail.theme === 'light';
+  }
+  document.documentElement.addEventListener('oj:themechange', syncThemeSwitch);
 
   async function checkPendingCapture() {
     if (takingPending) { pendingCheckRequested = true; return; }
@@ -409,6 +440,8 @@ function start() {
     disposed = true;
     unsubscribe();
     clearInterval(clock);
+    document.documentElement.removeEventListener('oj:themechange', syncThemeSwitch);
+    cleanupTheme();
     cleanupTooltips();
     renderTabs.destroy();
     renderLinks.destroy();
