@@ -1,6 +1,6 @@
 {
     "name": "linkyard",
-    "version": "0.2.5",
+    "version": "0.3.0",
     "description": "A local-first, project-based link collector for Chrome.",
     "private": true,
     "license": "MIT",
@@ -29,9 +29,9 @@
         "publish:chrome": "node scripts/publish-chrome.js"
     },
     "dependencies": {
-        "oj-designsystem": "0.2.0"
+        "oj-designsystem": "*"
     },
     "devDependencies": {
-        "@playwright/test": "1.64.1"
+        "@playwright/test": "1.66.0"
     }
 }

@@ -7,9 +7,12 @@ import path from 'node:path';
 const root = path.resolve(import.meta.dirname, '..');
 const manifest = JSON.parse(await readFile(path.join(root, 'manifest.json'), 'utf8'));
 const pkg = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
+const lock = JSON.parse(await readFile(path.join(root, 'package-lock.json'), 'utf8'));
 assert.equal(manifest.manifest_version, 3);
 assert.equal(manifest.name, 'LinkYard');
 assert.equal(manifest.version, pkg.version);
+assert.equal(lock.version, pkg.version);
+assert.equal(lock.packages[''].version, pkg.version);
 assert.equal(manifest.background.type, 'module');
 assert.deepEqual([...manifest.permissions].sort(), ['activeTab', 'contextMenus', 'scripting', 'sidePanel', 'storage']);
 assert.equal(manifest.host_permissions, undefined);
@@ -39,14 +42,15 @@ const vendorPath = path.join(root, 'src/vendor/oj-designsystem');
 const metadata = JSON.parse(await readFile(path.join(vendorPath, 'metadata.json'), 'utf8'));
 assert.equal(metadata.schemaVersion, 1);
 assert.equal(metadata.package.name, 'oj-designsystem');
-assert.equal(metadata.package.version, pkg.dependencies?.['oj-designsystem'], 'Vendored design system must match the exact dependency pin.');
+assert.equal(lock.packages[''].dependencies['oj-designsystem'], pkg.dependencies['oj-designsystem']);
+assert.equal(metadata.package.version, lock.packages['node_modules/oj-designsystem'].version, 'Vendored design system must match package-lock.json.');
 assert.equal(metadata.package.repository, 'https://github.com/oliverjessner/oj-designsystem');
 const vendorFiles = (await filesIn(vendorPath)).map((file) => path.relative(vendorPath, file).split(path.sep).join('/'));
 assert.deepEqual(vendorFiles.filter((file) => file !== 'metadata.json').sort(), Object.keys(metadata.files).sort(), 'Vendored files must exactly match their provenance manifest.');
 for (const [file, expected] of Object.entries(metadata.files)) {
   assert.match(expected, /^[a-f0-9]{64}$/, `Invalid SHA256 for ${file}`);
   const actual = createHash('sha256').update(await readFile(path.join(vendorPath, file))).digest('hex');
-  assert.equal(actual, expected, `Vendored asset changed: ${file}; run npm run vendor:designsystem after updating the pinned package.`);
+  assert.equal(actual, expected, `Vendored asset changed: ${file}. Run npm run vendor:designsystem after updating the package.`);
 }
 for (const file of files.filter((file) => file.endsWith('.js'))) {
   const result = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });
