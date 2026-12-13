@@ -1,4 +1,3 @@
-import { mkdir } from 'node:fs/promises';
 import { test as base, expect } from '@playwright/test';
 import { extractExternalPageLinks } from '../src/utils/page-links.js';
 
@@ -266,8 +265,7 @@ test('navigation keeps creation actions beside their context and search independ
   await expect(page.locator('.search-field #add-link')).toHaveCount(0);
   await expect(page.getByText('Search links', { exact: true })).toBeVisible();
   await expect(search).toHaveAttribute('placeholder', 'Title, domain or URL…');
-  await mkdir('screenshots', { recursive: true });
-  await page.screenshot({ path: 'screenshots/linkyard-oj-single-project-360.png', fullPage: true });
+  await page.screenshot({ path: test.info().outputPath('linkyard-oj-single-project-360.png'), fullPage: true });
 
   // A short tab group must not stretch away from its creation action.
   await page.setViewportSize({ width: 1024, height: 800 });
@@ -505,7 +503,6 @@ test('TXT import keeps the chosen destination when another panel switches the ac
 test('TXT import dialog fits narrow panels and cancellation never changes stored links', async ({ page, app }) => {
   await app.load({ projects: [{ name: 'Research project '.repeat(7).slice(0, 100) }] });
   const before = await app.read();
-  await mkdir('screenshots', { recursive: true });
   for (const width of [260, 360]) {
     await page.setViewportSize({ width, height: 800 });
     await page.locator('#project-menu').focus();
@@ -519,7 +516,7 @@ test('TXT import dialog fits narrow panels and cancellation never changes stored
     });
     expect(await dialog.evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-    await page.screenshot({ path: `screenshots/linkyard-txt-import-${width}.png`, fullPage: true });
+    await page.screenshot({ path: test.info().outputPath(`linkyard-txt-import-${width}.png`), fullPage: true });
     if (width === 260) await escapeDialog(page);
     else await submitDialog(page, 'Cancel');
     await expect(page.locator('#project-menu')).toBeFocused();
@@ -564,14 +561,13 @@ test('Collect external links appends to the selected project with titles, source
   expect(await page.evaluate(() => window.__linkyardTest.scriptCalls.map(({ target, world }) => ({ target, world })))).toEqual([
     { target: { tabId: 7 }, world: 'ISOLATED' },
   ]);
-  await mkdir('screenshots', { recursive: true });
   for (const width of [260, 360]) {
     await page.setViewportSize({ width, height: 800 });
     const bounds = await collect.boundingBox();
     expect(bounds.x).toBeGreaterThanOrEqual(0);
     expect(bounds.x + bounds.width).toBeLessThanOrEqual(width);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-    await page.screenshot({ path: `screenshots/linkyard-external-links-${width}.png`, fullPage: true });
+    await page.screenshot({ path: test.info().outputPath(`linkyard-external-links-${width}.png`), fullPage: true });
   }
 });
 
@@ -728,8 +724,7 @@ test('a single long project keeps New project directly after its visible tab', a
   expect(newBounds.y).toBeLessThan(tabBounds.y + tabBounds.height);
   expect(newBounds.y + newBounds.height).toBeGreaterThan(tabBounds.y);
   await expect(tab.locator('.tab-count')).toBeVisible();
-  await mkdir('screenshots', { recursive: true });
-  await page.screenshot({ path: 'screenshots/linkyard-oj-single-long-project-1024.png', fullPage: true });
+  await page.screenshot({ path: test.info().outputPath('linkyard-oj-single-long-project-1024.png'), fullPage: true });
 });
 
 test('link dropdown renames the selected link, validates names and updates search', async ({ page, app }) => {
@@ -987,7 +982,6 @@ test('only project results scroll while the heading and adjacent collection acti
   ] });
   const results = page.getByRole('region', { name: 'Project links', exact: true });
   const fixedSelectors = ['.app-header', '.projects-bar', '.project-actions', '.search-field', '.list-summary', '.app-footer'];
-  await mkdir('screenshots', { recursive: true });
   for (const [width, height] of [[260, 540], [360, 800], [1024, 600]]) {
     await page.setViewportSize({ width, height });
     await results.evaluate((node) => { node.scrollTop = 0; });
@@ -1011,7 +1005,7 @@ test('only project results scroll while the heading and adjacent collection acti
     expect(await page.evaluate(() => ({ x: window.scrollX, y: window.scrollY,
       overflow: document.documentElement.scrollWidth > window.innerWidth,
     }))).toEqual({ x: 0, y: 0, overflow: false });
-    if (width <= 360) await page.screenshot({ path: `screenshots/linkyard-fixed-controls-${width}.png`, fullPage: true });
+    if (width <= 360) await page.screenshot({ path: test.info().outputPath(`linkyard-fixed-controls-${width}.png`), fullPage: true });
 
     const lastLink = page.locator('#link-list a').last();
     await lastLink.focus();
@@ -1043,7 +1037,6 @@ test('narrow and wide panels handle long content, local assets and stacked notif
     }] },
     ...Array.from({ length: 6 }, (_, index) => ({ name: `Another project ${index + 1}` })),
   ] });
-  await mkdir('screenshots', { recursive: true });
   for (const width of [260, 280, 360, 1024]) {
     await page.setViewportSize({ width, height: 800 });
     await expect(page.locator('#project-panel')).toBeVisible();
@@ -1095,7 +1088,7 @@ test('narrow and wide panels handle long content, local assets and stacked notif
     expect(dialog.x + dialog.width).toBeLessThanOrEqual(width + 1);
     await escapeDialog(page);
     await page.locator('#search').focus();
-    if (width !== 280) await page.screenshot({ path: `screenshots/linkyard-oj-${width}.png`, fullPage: true });
+    if (width !== 280) await page.screenshot({ path: test.info().outputPath(`linkyard-oj-${width}.png`), fullPage: true });
   }
   await page.evaluate(() => {
     window.__linkyardTest.feedback('First capture complete');

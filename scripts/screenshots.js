@@ -7,7 +7,7 @@ import { addLink } from '../src/services/link-service.js';
 
 const root = path.resolve(import.meta.dirname, '..');
 const manifest = JSON.parse(await readFile(path.join(root, 'manifest.json'), 'utf8'));
-const output = path.join(root, 'screenshots', manifest.version);
+const output = path.join(root, 'screenshots');
 const now = new Date('2026-06-22T12:00:00Z');
 const minutesAgo = (minutes) => new Date(now.getTime() - minutes * 60_000).toISOString();
 

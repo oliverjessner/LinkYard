@@ -8,7 +8,10 @@ LinkYard is a Chrome extension that organizes saved links into projects.
 It keeps research sources together and easy to find while you browse.
 Your collections stay on your device, without an account or tracking.
 
-<img src="src/assets/images/ui.png" alt="LinkYard's Chrome side panel showing a project, link search and saved links" width="440">
+<p align="center">
+  <img src="screenshots/project.png" alt="LinkYard research project with five saved links in dark mode" width="42%">
+  <img src="screenshots/project-light.png" alt="The same project in light mode" width="42%">
+</p>
 
 Create a project for a story, topic or reading list, then save useful links from Chrome's right-click menu. Open the side panel to review your collection alongside the page you are reading. When you need the links elsewhere, export the project as JSON or a plain TXT list.
 
@@ -32,7 +35,12 @@ Install [LinkYard from the Chrome Web Store](https://chromewebstore.google.com/d
 
 Right-click a link to save it to your current project, choose another project under **Add to LinkYard**, or select **New Project…** to start a collection with that link. You can also paste a URL into **Add link** in the side panel.
 
-![Chrome's right-click menu with LinkYard actions for saving a link to a research project or creating a new project](src/assets/screens/add_to.png)
+<details>
+  <summary>See the first project screen</summary>
+  <p align="center">
+    <img src="screenshots/welcome.png" alt="LinkYard welcome screen with the Create project button" width="360">
+  </p>
+</details>
 
 ## Find and organize your research
 
@@ -40,9 +48,25 @@ Project tabs show link counts and keep separate topics within reach, with the ne
 
 Choose **Copy all links** from the project menu to copy every URL in the selected project, one per line, newest first. The list includes links hidden by the current search.
 
+<details>
+  <summary>See search and project actions</summary>
+  <p align="center">
+    <img src="screenshots/search.png" alt="Search results showing three of five links matching data" width="42%">
+    <img src="screenshots/project-actions.png" alt="Project actions including Copy all links, TXT import and export options" width="42%">
+  </p>
+</details>
+
 ## Switch to light mode
 
 Click **LinkYard** at the top of the side panel to open **About LinkYard**. Turn on **Light mode** to use a light background or turn it off to return to the default dark theme. LinkYard remembers your choice locally.
+
+<details>
+  <summary>See the Light mode switch</summary>
+  <p align="center">
+    <img src="screenshots/about.png" alt="About LinkYard with Light mode off" width="42%">
+    <img src="screenshots/about-light.png" alt="About LinkYard with Light mode on" width="42%">
+  </p>
+</details>
 
 ## Collect external links from a page
 
@@ -65,7 +89,7 @@ Your projects and links stay in your Chrome profile, with no account, cloud sync
 
 ## Browser screenshots
 
-Run `npm ci`, `npx playwright install chromium` and `npm run screenshots` to capture the side panel in Chromium. The script loads the unpacked extension in a temporary profile with sample projects and writes PNGs to `screenshots/<version>/`. It leaves your Chrome profile untouched.
+After `npm ci` and `npx playwright install chromium`, run `npm run screenshots` to refresh the seven images in this README. Chromium loads the unpacked extension in a temporary profile with sample projects. Each run replaces the same PNGs in [screenshots/](screenshots/). Commit and push the updated images to refresh them on GitHub.
 
 ## Changelog
 
