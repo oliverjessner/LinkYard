@@ -1,3 +1,9 @@
+# 0.3.1
+
+- Updated the extension summary and side panel guidance for collecting and finding source links by research project.
+- Clarified project search, TXT imports and page access. Screen readers now announce the project name and the number of matching links.
+- Added a housing research example to the README and Chrome Web Store screenshots.
+
 # 0.3.0
 
 - Added a **Light mode** switch in **About LinkYard**. The panel opens in dark mode by default and remembers your choice locally.

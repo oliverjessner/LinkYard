@@ -102,11 +102,18 @@ try {
   await page.goto(pathToFileURL(path.join(root, 'scripts/store-screenshots.html')).href);
   await page.evaluate(() => document.fonts.ready);
   await mkdir(path.join(output, 'store'), { recursive: true });
-  const slides = page.locator('section');
-  await expect(slides).toHaveCount(3);
-  for (const slide of await slides.all()) {
-    const name = await slide.getAttribute('id');
+  async function captureStoreImage(name, width, height) {
+    const slide = page.locator(`#${name}`);
     const file = path.join(output, 'store', `${name}.png`);
+    const png = await slide.screenshot({ path: file, scale: 'css' });
+    assert.equal(png.readUInt32BE(16), width);
+    assert.equal(png.readUInt32BE(20), height);
+    assert.equal(png[25], 2, 'Store images must be RGB without alpha');
+    console.info(path.relative(root, file));
+  }
+
+  for (const name of ['project', 'search', 'copy']) {
+    const slide = page.locator(`#${name}`);
     const panelImage = slide.locator('img');
     await panelImage.evaluate((image) => image.decode());
     const panelBounds = await panelImage.boundingBox();
@@ -114,12 +121,11 @@ try {
       const bounds = await text.boundingBox();
       assert.ok(bounds.x + bounds.width <= panelBounds.x, `${name} copy overlaps the panel`);
     }
-    const png = await slide.screenshot({ path: file, scale: 'css' });
-    assert.equal(png.readUInt32BE(16), 1280);
-    assert.equal(png.readUInt32BE(20), 800);
-    assert.equal(png[25], 2, 'Store screenshots must be RGB without alpha');
-    console.info(path.relative(root, file));
+    await captureStoreImage(name, 1280, 800);
   }
+  await page.setViewportSize({ width: 1400, height: 560 });
+  await page.goto(pathToFileURL(path.join(root, 'scripts/store-marquee.html')).href);
+  await captureStoreImage('marquee', 1400, 560);
   assert.deepEqual(errors, []);
 } finally {
   await context.close();

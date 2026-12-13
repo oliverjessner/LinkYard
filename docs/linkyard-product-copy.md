@@ -4,12 +4,12 @@
 
 The [Chrome Web Store listing](https://chromewebstore.google.com/detail/linkyard/gjiooiibelbfndjihhkppkflbflopnpp) showed **0.3.0** in English on 13 December 2026. The local release ZIP matched the runtime files in [55fa427](https://github.com/oliverjessner/LinkYard/tree/55fa427b7d32c61b427a2150988d4bdfb5d155fc). All features described below were available in that release.
 
-The English detailed description and the first three screenshots were saved in the Store draft on 13 December. The fourth image retains the existing browser context menu example. The draft has not been submitted for review. The revised summary and side panel copy require a new version of the extension.
+Version **0.3.1** was submitted for review on 13 December 2026 with automatic publication enabled. It includes the revised summary and side panel copy. The Store submission also includes the English description, three research screenshots, the existing context menu example in fourth position and both promotional tiles.
 
 | Surface | Where to edit |
 | --- | --- |
 | Extension and Store summary | [manifest.json](../manifest.json), [side panel](../src/sidepanel/index.html) and [dialogs](../src/sidepanel/app.js). English is the only extension language. There is no `_locales` directory. |
-| Store description and screenshots | Developer Dashboard → LinkYard → Store listing → English. The summary comes from the manifest in the next package. [Listing fields](https://developer.chrome.com/docs/webstore/cws-dashboard-listing) · [Package updates](https://developer.chrome.com/docs/webstore/update) |
+| Store description and screenshots | Developer Dashboard → LinkYard → Store listing → English. The summary comes from the uploaded package’s manifest. [Listing fields](https://developer.chrome.com/docs/webstore/cws-dashboard-listing) · [Package updates](https://developer.chrome.com/docs/webstore/update) |
 | Project homepage in the Store dashboard | [GitHub README](../README.md) and [privacy policy](../PRIVACY.md). The repository’s About description is a separate GitHub setting. |
 | German website | The Store links to [Oliver Jessner](https://oliverjessner.at/). The [Product Lab](https://oliverjessner.at/product-lab/) card and its structured data come from [pages/product-lab.md](https://github.com/oliverjessner/oliverjessner.github.io/blob/main/pages/product-lab.md), under `external_projects` → `linkyard`. The site also lists LinkYard in [llms.txt](https://github.com/oliverjessner/oliverjessner.github.io/blob/main/llms.txt). |
 
@@ -59,19 +59,16 @@ Each [1280 × 800 PNG](https://developer.chrome.com/docs/webstore/images#screens
 | 2 · [search.png](../screenshots/store/search.png) | Find the report again. | Search your project for “Austria” to check a figure while you write. |
 | 3 · [copy.png](../screenshots/store/copy.png) | Copy your source links. | Paste all the links from one project into your notes, one URL per line. |
 
-### Promotional artwork · text layers
+### Promotional artwork
 
-These are replacement lines for the two existing promotional tiles. The copy is embedded in the graphics, separate from the screenshot captions.
+The [README](../README.md) uses the same two images as the Store. The small tile keeps the folder and product name legible on narrow screens. The [banner template](../scripts/store-marquee.html) combines the [high-resolution folder](../src/assets/marketing/linkyard-folder-3520x2240.png) with the headline and supporting line. Run `npm run screenshots` to rebuild the banner.
 
 | Placement | Text |
 | --- | --- |
-| Small tile · 440 × 280 | LinkYard |
-| Small tile · headline | Organize your source links |
-| Small tile · supporting line | One project per story |
-| Marquee · 1400 × 560 | LinkYard |
+| [Small tile · 440 × 280](../src/assets/marketing/linkyard-promo-440x280.png) | LinkYard |
+| [Marquee · 1400 × 560](../screenshots/store/marquee.png) | LinkYard |
 | Marquee · headline | Keep the sources for your story together. |
 | Marquee · supporting line | Save links as you read. Find them again as you write. |
-| Feature labels on both tiles | Save a link · Search a project · Copy the list |
 
 ## GitHub · About → Description
 

@@ -1,7 +1,7 @@
 {
     "manifest_version": 3,
     "name": "LinkYard",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "description": "Collect source links for your next article, interview or analysis. Organize them by project in Chrome’s side panel.",
     "minimum_chrome_version": "116",
     "permissions": ["storage", "contextMenus", "sidePanel", "activeTab", "scripting"],
