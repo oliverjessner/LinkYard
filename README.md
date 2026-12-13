@@ -2,63 +2,79 @@
   <img src="src/assets/icons/icon-128.png" alt="LinkYard logo" width="128" height="128">
 </p>
 
-# LinkYard 🔗
+# LinkYard
 
-LinkYard is a Chrome extension that organizes saved links into projects.
-It keeps research sources together and easy to find while you browse.
-Your collections stay on your device, without an account or tracking.
+**Collect and organize source links for your next article, interview or analysis.**
+
+Which report did that rent figure come from? Save links to the original statistics, a housing study and earlier coverage in one LinkYard project. When you need to check a number, search that project in Chrome’s side panel and reopen the source.
+
+[Add LinkYard to Chrome](https://chromewebstore.google.com/detail/linkyard/gjiooiibelbfndjihhkppkflbflopnpp) · Desktop Chrome 116 or later
 
 <p align="center">
-  <img src="screenshots/project.png" alt="LinkYard research project with five saved links in dark mode" width="42%">
-  <img src="screenshots/project-light.png" alt="The same project in light mode" width="42%">
+  <img src="screenshots/project.png" alt="Housing project with five source links, including Austrian rent figures and a Eurostat dashboard" width="42%">
+  <img src="screenshots/project-light.png" alt="The same housing research in light mode, with a separate Interview project" width="42%">
 </p>
 
-Create a project for a story, topic or reading list, then save useful links from Chrome's right-click menu. Open the side panel to review your collection alongside the page you are reading. When you need the links elsewhere, export the project as JSON or a plain TXT list.
+## How do you use LinkYard for research?
 
-## What it does
+- **Journalists and editors** can gather links to surveys, data tables and local reporting for an article, then reopen the original table during fact-checking.
+- **Researchers and analysts** can group annual reports and pricing pages from a company and its competitors for a market comparison.
+- **Bloggers and specialist writers** can keep links to the study, methods and technical documentation behind a claim in a post.
 
-- Save links to an existing or new project from the right-click menu.
-- Add links manually or collect external links from the current page.
-- Switch between projects and search by title, URL, domain or source.
-- Skip duplicate links within each project.
-- Rename, move, copy or delete links, and open a project's links in new tabs.
-- Import TXT link lists and export projects as JSON or TXT.
-- Keep collections locally across browser sessions.
+Preparing for an interview? Collect links to your guest’s published work, previous interviews and public statements while drafting questions. For a video, podcast or newsletter, copy the project’s links into your show notes or reading list.
 
-## Install
+## Save a source as you read
 
-### Chrome Web Store
-
-Install [LinkYard from the Chrome Web Store](https://chromewebstore.google.com/detail/linkyard/gjiooiibelbfndjihhkppkflbflopnpp) in desktop Chrome 116 or later on Windows, macOS or Linux. Pin LinkYard in Chrome's extensions menu, then click its toolbar icon to open the side panel and create your first project.
-
-## Save links while you browse
-
-Right-click a link to save it to your current project, choose another project under **Add to LinkYard**, or select **New Project…** to start a collection with that link. You can also paste a URL into **Add link** in the side panel.
+1. Open LinkYard from Chrome’s extensions menu. Select **Create project** and name it after the story or topic.
+2. Right-click a link on a web page. Choose your current project or select **Add to LinkYard** to pick another one. **New Project…** starts a project with that link.
+3. To save the page you’re reading, copy its address and paste it into **Add link** in the side panel.
 
 <details>
   <summary>See the first project screen</summary>
   <p align="center">
-    <img src="screenshots/welcome.png" alt="LinkYard welcome screen with the Create project button" width="360">
+    <img src="screenshots/welcome.png" alt="Create a project for an article, interview or analysis" width="360">
   </p>
 </details>
 
-## Find and organize your research
+On a page with several useful references, choose **Collect external links** to add links to other sites in one step. This can include unrelated links such as social profiles. It runs only when you click. If Chrome needs page access, click the LinkYard toolbar icon on that page and try again. Chrome blocks collection on protected pages such as settings and the Chrome Web Store.
 
-Project tabs show link counts and keep separate topics within reach, with the newest links listed first. Search the selected project, give links recognizable names, move them between projects, or choose **Open all links** from the project menu to revisit the whole collection.
+## Find a source and use it in a draft
 
-Choose **Copy all links** from the project menu to copy every URL in the selected project, one per line, newest first. The list includes links hidden by the current search.
+Select a project tab and search by title, domain or URL. If LinkYard recorded the title or URL of the page where you found a link, you can search those details too. Use **Rename link…** to give a source a memorable title, or **Move to project…** to file it with a different story.
+
+Choose **Copy URL** for one source. In **Project actions**, **Copy all links** copies every URL in the selected project, newest first, one per line. **Open all links** opens them in separate tabs. Both actions include links hidden by your search.
 
 <details>
   <summary>See search and project actions</summary>
   <p align="center">
-    <img src="screenshots/search.png" alt="Search results showing three of five links matching data" width="42%">
-    <img src="screenshots/project-actions.png" alt="Project actions including Copy all links, TXT import and export options" width="42%">
+    <img src="screenshots/search.png" alt="Searching for Austria in Housing returns two of five saved links" width="42%">
+    <img src="screenshots/project-actions.png" alt="Copy all links selected in the project menu, alongside TXT import and export options" width="42%">
   </p>
 </details>
 
-## Switch to light mode
+## Frequently asked questions
 
-Click **LinkYard** at the top of the side panel to open **About LinkYard**. Turn on **Light mode** to use a light background or turn it off to return to the default dark theme. LinkYard remembers your choice locally.
+### Does LinkYard save a copy of the article?
+
+LinkYard saves the URL, a title and, when available, the address and title of the page where you found the link. It does not archive articles or search their full text. You need access to the original site to read a source again.
+
+### Can I use the same source in two projects?
+
+Yes. LinkYard skips duplicates within each project. You can save the same report for both an article and an interview.
+
+### How do I import or export a source list?
+
+In **Project actions**, choose **Import TXT…** for a UTF-8 text file with one HTTP or HTTPS URL per line. The limit is 1 MB and 10,000 non-empty lines. LinkYard skips invalid URLs and duplicates.
+
+Export one project at a time. **Export as TXT** gives you a list of URLs you can import again. **Export as JSON** includes details such as titles, dates and source pages when available. Import accepts TXT only.
+
+### Where are my projects stored?
+
+Projects stay in your local Chrome profile across sessions. LinkYard requires no account and has no tracking, analytics or cloud sync. Export the projects you want to keep before uninstalling. Check URLs for private information before sharing a list. See the [privacy policy](PRIVACY.md) for storage, permissions and deletion details.
+
+### How do I switch to light mode?
+
+Click **LinkYard** at the top of the panel to open **About LinkYard**. Turn on **Light mode** or switch it off to return to the default dark theme. LinkYard remembers your choice locally.
 
 <details>
   <summary>See the Light mode switch</summary>
@@ -68,28 +84,9 @@ Click **LinkYard** at the top of the side panel to open **About LinkYard**. Turn
   </p>
 </details>
 
-## Collect external links from a page
-
-Click **Collect external links** to save links pointing to other websites from the current page into the selected project, keeping link text and source information where available. Duplicates are skipped. Collection requires page access and is unavailable on Chrome settings, the Web Store and other protected pages.
-
-## Import and export link lists
-
-Choose **Import TXT…** from the project menu to add a UTF-8 file containing one complete HTTP or HTTPS URL per line. Files can contain up to 10,000 links and be up to 1 MB, with duplicates and invalid lines skipped. Export a project as JSON to retain link details, or as TXT for a URL-only list you can reuse elsewhere.
-
-## Keep your collections local
-
-Your projects and links stay in your Chrome profile, with no account, cloud sync, analytics or tracking. Export projects before uninstalling to keep your links, and read the [privacy policy](PRIVACY.md) for details about storage, permissions and deletion.
-
-## Who it is for
-
-- Journalists collecting sources for separate stories.
-- Researchers organizing references by topic or project.
-- Writers and students gathering reading lists.
-- Professionals comparing products, services or competitors.
-
 ## Browser screenshots
 
-After `npm ci` and `npx playwright install chromium`, run `npm run screenshots` to refresh the seven images in this README. Chromium loads the unpacked extension in a temporary profile with sample projects. Each run replaces the same PNGs in [screenshots/](screenshots/). Commit and push the updated images to refresh them on GitHub.
+After `npm ci` and `npx playwright install chromium`, run `npm run screenshots`. Chromium loads the unpacked extension in a temporary profile with sample research projects. Each run replaces the seven [README images](screenshots/) and three [Chrome Web Store screenshots](screenshots/store/) at the same paths. See the [listing text and screenshot order](docs/linkyard-product-copy.md).
 
 ## Changelog
 

@@ -2,7 +2,7 @@
 
 Last updated December 13, 2026
 
-LinkYard is a Chrome extension for collecting and organizing web links into projects. It processes your collections locally in your Chrome profile. No account is required, and LinkYard does not upload your collections to the developer or an external server.
+LinkYard helps you collect source links for articles, interviews and analyses. It organizes the links by project in Chrome’s side panel and stores them locally in your Chrome profile. You do not need an account. LinkYard does not upload your projects to the developer or an external server.
 
 ## Developer and contact
 
@@ -16,20 +16,20 @@ LinkYard is developed by Oliver Jessner.
 When you use LinkYard, it processes:
 
 - **Projects:** names you enter, locally generated identifiers, and creation and modification dates.
-- **Saved links:** URLs, a normalized version of each URL for duplicate detection, domains, titles you enter or a domain-based fallback, project assignments, locally generated identifiers, and dates added.
+- **Saved links:** URLs, a normalized version of each URL for duplicate detection, domains, project assignments, locally generated identifiers and dates added. A title can come from the link text on a page, a name you enter or the destination domain.
 - **Source information:** when you save a link through the context menu or collect external links from a page, that page's URL and title when available.
 - **Preferences** include the identifier of your active project and your choice of light or dark mode.
 - **Temporary input:** a selected link and its source information while the new-project dialog opens, and text you enter into forms or search.
 - **TXT imports:** the contents of a TXT file you explicitly select to import links into a project. The file is read locally; accepted URLs become saved links. The original file and its name are not stored in your collection.
 - **Page link collection:** when you click **Collect external links**, the current page's anchor URLs and link text are read locally. Accepted external links, their titles and the source page's URL/title become part of the selected project. Full page HTML is not stored.
 
-Project names, titles and URLs may contain personal information depending on what you choose to save. Saved URLs can include query parameters. LinkYard does not automatically remove those parameters.
+Project names, titles and URLs may contain personal information depending on what you save. LinkYard keeps URL query parameters. Before sharing a source list, check the URLs for private tokens or identifiers. A JSON export can also reveal which pages led you to those sources.
 
 LinkYard processes selected links when you use its collection actions. It does not monitor your browsing in the background, access Chrome's browsing-history database, or retrieve the contents of linked pages.
 
 ## How the data is used
 
-The data is used to create and display projects, save and organize links, detect duplicates, search your collection, remember your active project and theme, and generate exports when you request them. Searches run locally.
+LinkYard uses this data to display your projects, organize links, detect duplicates within a project, remember your active project and theme, and generate exports on request. Searches run locally within the selected project. They match link titles, domains, URLs and any saved title or URL of the page where you found the link.
 
 LinkYard has no advertising, analytics, tracking, telemetry, or remote crash reporting. It does not use collection data for advertising, profiling, credit decisions, or any unrelated purpose.
 
@@ -61,7 +61,7 @@ The extension requests no persistent host permissions and installs no automatic 
 
 LinkYard does not sell, share or transmit your stored collections to the developer, advertisers, data brokers or other external services. The developer has no remote access to your collection through the extension.
 
-When you open a saved link or the developer's website, Chrome navigates to that website. The destination receives the normal information associated with your browser visit and handles it under its own privacy policy. LinkYard does not send your project or collection along with that navigation.
+When you open a saved link or the developer's website, Chrome navigates to that website. **Open all links** visits every URL in the selected project, including links hidden by your search. Each destination receives the normal information associated with your browser visit and handles it under its own privacy policy. LinkYard does not send your project or collection along with that navigation.
 
 **Copy URL** places the selected URL on your system clipboard. **Copy all links** copies all URLs in the selected project, including any hidden by your search. LinkYard does not read the clipboard.
 

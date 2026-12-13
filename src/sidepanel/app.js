@@ -119,10 +119,10 @@ function start() {
     const total = state.links.filter((link) => link.projectId === project.id).length;
     const visible = getLinksForProject({ links: state.links }, project.id, state.searchQuery);
     $('project-menu').setAttribute('aria-label', `Actions for project ${project.name}`);
-    $('list-summary').textContent = state.searchQuery ? `${visible.length} OF ${total} LINKS` : 'COLLECTED LINKS';
+    $('list-summary').textContent = state.searchQuery ? `${visible.length} OF ${total} ${total === 1 ? 'LINK' : 'LINKS'}` : 'COLLECTED LINKS';
     $('empty-links').hidden = total !== 0 || Boolean(state.searchQuery);
     $('no-results').hidden = !state.searchQuery || visible.length !== 0;
-    $('search-status').textContent = state.searchQuery ? `${visible.length} matching links` : '';
+    $('search-status').textContent = state.searchQuery ? `${visible.length} matching ${visible.length === 1 ? 'link' : 'links'} in ${project.name}` : '';
     renderLinks(visible);
   }
 
@@ -132,8 +132,8 @@ function start() {
     pendingCapture = null;
     modal.open({
       title: 'New project',
-      description: capture ? 'Create a project and collect the link you just selected.' : undefined,
-      fields: [{ name: 'name', label: 'Name', placeholder: 'e.g. OpenAI Research', maxLength: MAX_PROJECT_NAME }],
+      description: capture ? 'The link you selected will be the first source in this project.' : 'Name the project after the story or topic you’re researching.',
+      fields: [{ name: 'name', label: 'Name', placeholder: 'e.g. Vienna rents', maxLength: MAX_PROJECT_NAME }],
       submitLabel: 'Create',
       async onSubmit({ name }) {
         const result = await mutate(COMMANDS.CREATE_PROJECT, { name, linkInput: capture?.input });
@@ -171,7 +171,8 @@ function start() {
     if (!project) return createProjectDialog();
     modal.open({
       title: 'Add link',
-      fields: [{ name: 'url', label: 'URL', type: 'url', placeholder: 'https://example.com/article' }],
+      description: `Paste a source link to save it in “${project.name}”.`,
+      fields: [{ name: 'url', label: 'URL', type: 'url', placeholder: 'https://example.org' }],
       submitLabel: 'Add',
       async onSubmit({ url }) {
         const result = await mutate(COMMANDS.ADD_LINK, { projectId: project.id, input: { url } });
@@ -195,7 +196,7 @@ function start() {
   function importTxtDialog(project) {
     modal.open({
       title: 'Import TXT',
-      description: `Add links to “${project.name}” from a UTF-8 .txt file, one HTTP/HTTPS URL per line. Empty lines are ignored; duplicates and invalid URLs are skipped. Up to 1 MB and 10,000 links.`,
+      description: `Add links to “${project.name}” from a UTF-8 .txt file. Use one HTTP or HTTPS URL per line. LinkYard skips duplicates and invalid URLs. The limit is 1 MB and 10,000 non-empty lines.`,
       fields: [{ name: 'file', label: 'TXT file', type: 'file', accept: '.txt,text/plain' }],
       submitLabel: 'Import',
       async onSubmit({ file }) {
@@ -323,7 +324,7 @@ function start() {
       const skipped = [];
       if (result.duplicates) skipped.push(`${result.duplicates} ${result.duplicates === 1 ? 'duplicate' : 'duplicates'}`);
       if (result.skipped) skipped.push(`${result.skipped} unsupported ${result.skipped === 1 ? 'link' : 'links'}`);
-      toast(`Added ${result.added} external ${result.added === 1 ? 'link' : 'links'} to ${project.name}.${skipped.length ? ` Skipped ${skipped.join(' and ')}.` : ''}${result.truncated ? ' Collection limit reached; some links were left out.' : ''}`, {
+      toast(`Added ${result.added} external ${result.added === 1 ? 'link' : 'links'} to ${project.name}.${skipped.length ? ` Skipped ${skipped.join(' and ')}.` : ''}${result.truncated ? ' Collection limit reached. Some links were left out.' : ''}`, {
         type: skipped.length || result.truncated ? 'warning' : 'success', duration: 8000,
       });
     } finally {
@@ -371,7 +372,7 @@ function start() {
     content.append(label, warning, credit);
     modal.open({
       title: 'About LinkYard',
-      description: `LinkYard ${getVersion()} stores links in local Chrome storage. No account, tracking or cloud sync.`,
+      description: `LinkYard ${getVersion()} organizes source links by project. Your projects stay in this Chrome profile. No account, tracking or cloud sync.`,
       content,
       submitLabel: 'Got it',
     });

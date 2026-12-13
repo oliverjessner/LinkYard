@@ -23,7 +23,7 @@ export async function openLink(url, { active = true } = {}) {
 export async function collectActiveTabLinks() {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   if (!Number.isInteger(tab?.id)) throw new Error('No active browser tab was found. Open a web page and try again.');
-  const accessMessage = 'Click the LinkYard toolbar icon on this page, then try collecting again. Chrome does not allow collection from protected pages such as its settings or the Chrome Web Store.';
+  const accessMessage = 'Click the LinkYard toolbar icon on this page, then try again. Chrome blocks access to settings and the Web Store.';
   if (!tab.url) throw new Error(accessMessage);
   let url;
   try { url = validateUrl(tab.url); } catch { throw new Error('Open an HTTP/HTTPS web page to collect external links.'); }

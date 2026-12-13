@@ -2,7 +2,7 @@
     "manifest_version": 3,
     "name": "LinkYard",
     "version": "0.3.0",
-    "description": "Right-click, collect, keep moving. Project-based link collections stored locally, without accounts or tracking.",
+    "description": "Collect source links for your next article, interview or analysis. Organize them by project in Chrome’s side panel.",
     "minimum_chrome_version": "116",
     "permissions": ["storage", "contextMenus", "sidePanel", "activeTab", "scripting"],
     "background": {

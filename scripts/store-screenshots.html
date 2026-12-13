@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>LinkYard · Chrome Web Store screenshots</title>
+<style>
+  @font-face {
+    font-family: Comfortaa;
+    src: url('../src/vendor/oj-designsystem/assets/fonts/comfortaa-latin-wght-normal.woff2');
+    font-weight: 300 700;
+  }
+  body { margin: 0; font-family: Arial, sans-serif; color: #142920; }
+  section {
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box;
+    width: 1280px;
+    height: 800px;
+    padding: 82px 0 0 88px;
+    background: linear-gradient(115deg, #f8faf2 25%, #c4edd6);
+  }
+  #search { background: linear-gradient(115deg, #10362a, #1a5143); color: #f8faf2; }
+  header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font: 700 36px Comfortaa, sans-serif;
+  }
+  header::before {
+    content: "";
+    width: 58px;
+    height: 58px;
+    background: url('../src/assets/icons/icon-128.png') center / contain no-repeat;
+  }
+  h1 { width: fit-content; margin: 115px 0 30px; font-size: 80px; line-height: 1.03; letter-spacing: -0.055em; }
+  em { font-style: normal; color: #087147; }
+  #search em { color: #92ecbd; }
+  p { width: 525px; margin: 0; font-size: 32px; line-height: 1.37; text-wrap: pretty; }
+  img {
+    position: absolute;
+    top: 126px;
+    right: 90px;
+    width: 500px;
+    border-radius: 22px;
+    box-shadow: 0 30px 65px #00281938, 0 0 0 1px #77a68d44;
+  }
+</style>
+<section id="project">
+  <header>LinkYard</header>
+  <h1>One article.<br><em>One project.</em></h1>
+  <p>Save links to rent data and housing reports as you research a story.</p>
+  <img src="../screenshots/project-light.png" alt="Housing project with links to rent statistics and reports">
+</section>
+<section id="search">
+  <header>LinkYard</header>
+  <h1>Find the<br><em>report again.</em></h1>
+  <p>Search your project for “Austria” to check a figure while you write.</p>
+  <img src="../screenshots/search.png" alt="Two of five links match Austria">
+</section>
+<section id="copy">
+  <header>LinkYard</header>
+  <h1>Copy your<br><em>source links.</em></h1>
+  <p>Paste all the links from one project into your notes, one URL per line.</p>
+  <img src="../screenshots/project-actions.png" alt="Project actions menu with Copy all links and export options">
+</section>
+</html>

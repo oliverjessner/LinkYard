@@ -14,7 +14,7 @@
   <body class="oj-app" data-oj-tabs>
     <header class="app-header">
       <h1 class="oj-heading-2 brand-heading" aria-label="LinkYard">
-        <button class="oj-button oj-button-ghost brand" id="about-linkyard" type="button" aria-label="About LinkYard" data-oj-tooltip="About LinkYard">
+        <button class="oj-button oj-button-ghost brand" id="about-linkyard" type="button" aria-label="About LinkYard" data-oj-tooltip="About LinkYard and light mode">
           <img src="../assets/icons/icon-48.png" width="26" height="26" alt="">
           <span class="oj-heading-2">LinkYard</span>
         </button>
@@ -26,7 +26,7 @@
     </nav>
     <main>
       <section id="loading" class="oj-empty-state empty-state" role="status">
-        <span class="oj-spinner" aria-hidden="true"></span><p>Opening your LinkYard…</p>
+        <span class="oj-spinner" aria-hidden="true"></span><p>Loading projects…</p>
       </section>
       <section id="error-state" class="oj-empty-state empty-state" hidden>
         <h2 class="oj-empty-state-title">Could not open LinkYard.</h2>
@@ -35,37 +35,37 @@
       </section>
       <section id="welcome" class="oj-empty-state empty-state" hidden>
         <div class="oj-empty-state-icon empty-symbol" data-icon="folder"></div>
-        <span class="oj-kicker">A place for your research</span>
-        <h2 class="oj-heading-2">Your LinkYard is empty.</h2>
-        <p class="oj-empty-state-description">Create your first project and start collecting links. A little less searching, a little more finding.</p>
+        <h2 class="oj-heading-2">Keep sources together</h2>
+        <p class="oj-empty-state-description">Create a project for an article, interview or analysis. Save links as you read and find them again as you write.</p>
         <div class="oj-empty-state-actions">
           <button class="oj-button oj-button-primary" id="create-first-project" type="button">Create project <span data-icon="plus"></span></button>
         </div>
-        <p class="oj-small oj-muted workflow-hint">Right-click a link. Add it. Keep moving.</p>
+        <p class="oj-small oj-muted workflow-hint">Right-click a link and choose <strong>Add to LinkYard</strong>.</p>
       </section>
       <div id="project-panels" hidden>
         <section id="project-panel" hidden>
           <div class="oj-toolbar project-actions">
             <button class="oj-button oj-button-primary oj-button-compact" id="add-link" type="button"><span data-icon="plus"></span>Add link</button>
-            <button class="oj-button oj-button-secondary oj-button-compact collect-links-button" id="collect-external-links" type="button"><span data-icon="arrow"></span><span>Collect external links</span></button>
+            <button class="oj-button oj-button-secondary oj-button-compact collect-links-button" id="collect-external-links" type="button" title="Add this page’s outbound links to the project"><span data-icon="arrow"></span><span>Collect external links</span></button>
             <button class="oj-icon-button" id="project-menu" type="button" aria-label="Actions for selected project" data-oj-tooltip="Project actions" data-icon="more"></button>
           </div>
           <div class="oj-field search-field">
             <label class="oj-label" for="search">Search links</label>
-            <input class="oj-input" id="search" type="search" placeholder="Title, domain or URL…" autocomplete="off">
+            <input class="oj-input" id="search" type="search" placeholder="Title, domain or URL…" autocomplete="off" aria-describedby="search-hint">
+            <span id="search-hint" class="oj-sr-only">Search this project by title, domain, URL or the page where you found a link.</span>
           </div>
           <div class="list-summary oj-kicker"><span id="list-summary">COLLECTED LINKS</span><span>NEWEST FIRST</span></div>
           <div class="project-results" id="project-results" role="region" aria-label="Project links" tabindex="0">
             <ul class="oj-list link-list" id="link-list" aria-label="Collected links"></ul>
             <section id="empty-links" class="oj-empty-state project-empty" hidden>
               <div class="oj-empty-state-icon empty-symbol" data-icon="link"></div>
-              <h3 class="oj-empty-state-title">Good research starts with a link.</h3>
-              <p class="oj-empty-state-description">Right-click a link while browsing to collect it here, or add one yourself.</p>
-              <div class="oj-empty-state-actions"><button class="oj-button oj-button-secondary" id="add-first-link" type="button">Add a link</button></div>
+              <h3 class="oj-empty-state-title">Save your first link</h3>
+              <p class="oj-empty-state-description">Right-click a link on a web page and choose this project, or enter a URL.</p>
+              <div class="oj-empty-state-actions"><button class="oj-button oj-button-secondary" id="add-first-link" type="button">Enter URL</button></div>
             </section>
             <section id="no-results" class="oj-empty-state project-empty" hidden>
-              <h3 class="oj-empty-state-title">No matching links.</h3>
-              <p class="oj-empty-state-description">Try another title, domain or URL.</p>
+              <h3 class="oj-empty-state-title">No matches in this project</h3>
+              <p class="oj-empty-state-description">Try the name of the site where you found the link, or switch projects.</p>
               <div class="oj-empty-state-actions"><button class="oj-button oj-button-secondary" id="clear-search" type="button">Clear search</button></div>
             </section>
           </div>
@@ -75,7 +75,7 @@
     </main>
     <footer class="app-footer oj-small oj-muted">
       <span class="oj-status oj-status-success"><span class="oj-status-dot" aria-hidden="true"></span>Stored locally</span>
-      <span class="footer-note">Yours to keep.</span>
+      <span class="footer-note">No cloud sync</span>
     </footer>
     <div class="oj-menu" id="dropdown" role="menu" aria-label="Actions" hidden></div>
     <dialog class="oj-dialog project-dialog" id="dialog" data-oj-dialog aria-labelledby="dialog-title"></dialog>
