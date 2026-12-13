@@ -81,7 +81,8 @@ export function createModal(dialog, onClose = () => {}) {
     cancel.setAttribute('data-oj-dialog-close', 'cancel');
     const submit = element('button', `oj-button oj-button-${danger ? 'danger' : 'primary'}`, submitLabel);
     submit.type = 'submit';
-    actions.append(cancel, submit);
+    if (onSubmit) actions.append(cancel);
+    actions.append(submit);
     form.append(header, body, actions);
 
     function setError(message) {
@@ -96,6 +97,10 @@ export function createModal(dialog, onClose = () => {}) {
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (busy) return;
+      if (!onSubmit) {
+        closeDialog(dialog, 'close');
+        return;
+      }
       const values = Object.fromEntries(new FormData(form));
       const controls = [...form.querySelectorAll('input, select, button')];
       const disabled = controls.map((control) => control.disabled);
@@ -120,7 +125,7 @@ export function createModal(dialog, onClose = () => {}) {
     });
     cleanupTooltips();
     dialog.replaceChildren(form);
-    const first = form.querySelector('input, select') || cancel;
+    const first = form.querySelector('input, select') || actions.firstElementChild;
     first.autofocus = true;
     cleanupTooltips = initTooltips(dialog);
     openDialog(dialog, { trigger: opener });

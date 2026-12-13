@@ -87,6 +87,14 @@ try {
   await page.locator('#about-linkyard').click();
   await expect(page.getByRole('dialog', { name: 'About LinkYard' })).toBeVisible();
   await capture('about');
+  await page.getByText('Light mode', { exact: true }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-oj-theme', 'light');
+  await capture('about-light');
+  await page.getByRole('button', { name: 'Got it' }).click();
+  await page.reload();
+  await expect(links).toHaveCount(5);
+  await expect(page.locator('html')).toHaveAttribute('data-oj-theme', 'light');
+  await capture('project-light');
 } finally {
   await context.close();
 }

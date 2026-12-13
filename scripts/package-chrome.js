@@ -38,7 +38,7 @@ async function vendorFiles(root, relativeDirectory = vendorDirectory) {
     if (entry.isDirectory()) files.push(...await vendorFiles(root, relativePath));
     else if (entry.isFile()) {
       const vendorPath = relativePath.slice(vendorDirectory.length + 1);
-      if (vendorPath === 'index.js' || vendorPath === 'styles.css' ||
+      if (vendorPath === 'index.js' || vendorPath === 'theme-init.js' || vendorPath === 'styles.css' ||
           /^assets\/(fonts|fontawesome)\/[^/]+\.woff2$/.test(vendorPath) || vendorNotices.has(vendorPath)) {
         files.push(relativePath);
       }

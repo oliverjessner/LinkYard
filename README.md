@@ -40,6 +40,10 @@ Project tabs show link counts and keep separate topics within reach, with the ne
 
 Choose **Copy all links** from the project menu to copy every URL in the selected project, one per line, newest first. The list includes links hidden by the current search.
 
+## Switch to light mode
+
+Click **LinkYard** at the top of the side panel to open **About LinkYard**. Turn on **Light mode** to use a light background or turn it off to return to the default dark theme. LinkYard remembers your choice locally.
+
 ## Collect external links from a page
 
 Click **Collect external links** to save links pointing to other websites from the current page into the selected project, keeping link text and source information where available. Duplicates are skipped. Collection requires page access and is unavailable on Chrome settings, the Web Store and other protected pages.

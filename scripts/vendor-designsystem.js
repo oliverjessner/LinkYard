@@ -28,7 +28,7 @@ const assets = await filesIn(path.join(distribution, 'assets'), 'assets');
 const licenses = await filesIn(path.join(distribution, 'licenses'), 'licenses');
 assert.ok(assets.length && assets.every((file) => file.endsWith('.woff2')), 'Expected local WOFF2 fonts/icons.');
 assert.ok(licenses.length && licenses.every((file) => file.endsWith('.txt')), 'Expected original font/icon notices.');
-const files = ['index.js', 'styles.css', ...assets, ...licenses, 'LICENSE', 'THIRD-PARTY-NOTICES.md'].sort();
+const files = ['index.js', 'theme-init.js', 'styles.css', ...assets, ...licenses, 'LICENSE', 'THIRD-PARTY-NOTICES.md'].sort();
 const hashes = {};
 // Read and hash everything before replacing the previous snapshot.
 for (const file of files) {

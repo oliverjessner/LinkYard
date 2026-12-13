@@ -18,7 +18,7 @@ When you use LinkYard, it processes:
 - **Projects:** names you enter, locally generated identifiers, and creation and modification dates.
 - **Saved links:** URLs, a normalized version of each URL for duplicate detection, domains, titles you enter or a domain-based fallback, project assignments, locally generated identifiers, and dates added.
 - **Source information:** when you save a link through the context menu or collect external links from a page, that page's URL and title when available.
-- **Preferences:** the identifier of your active project.
+- **Preferences** include the identifier of your active project and your choice of light or dark mode.
 - **Temporary input:** a selected link and its source information while the new-project dialog opens, and text you enter into forms or search.
 - **TXT imports:** the contents of a TXT file you explicitly select to import links into a project. The file is read locally; accepted URLs become saved links. The original file and its name are not stored in your collection.
 - **Page link collection:** when you click **Collect external links**, the current page's anchor URLs and link text are read locally. Accepted external links, their titles and the source page's URL/title become part of the selected project. Full page HTML is not stored.
@@ -29,13 +29,15 @@ LinkYard processes selected links when you use its collection actions. It does n
 
 ## How the data is used
 
-The data is used to create and display projects, save and organize links, detect duplicates, search your collection, remember your active project, and generate exports when you request them. Searches run locally.
+The data is used to create and display projects, save and organize links, detect duplicates, search your collection, remember your active project and theme, and generate exports when you request them. Searches run locally.
 
 LinkYard has no advertising, analytics, tracking, telemetry, or remote crash reporting. It does not use collection data for advertising, profiling, credit decisions, or any unrelated purpose.
 
 ## Storage and retention
 
 Projects, saved links and the active-project preference are stored in `chrome.storage.local` in your Chrome profile. They remain available across browser sessions until you delete them or uninstall the extension. LinkYard does not use `chrome.storage.sync` or provide cloud synchronization.
+
+When you change **Light mode** in **About LinkYard**, the extension stores your choice in its own `localStorage` under `oj-theme`. The setting applies across LinkYard panels in your profile and stays out of project exports.
 
 When you choose **New Project…** from the context menu, the selected link is temporarily held in Chrome's in-memory `chrome.storage.session`. That entry is removed when the side panel retrieves it; entries older than five minutes are discarded instead of used. Chrome also clears this session storage when the extension is disabled, reloaded or updated, or when the browser restarts.
 
@@ -69,7 +71,7 @@ This policy covers the LinkYard extension. Chrome, the Chrome Web Store, website
 
 ## Access, export and deletion
 
-You can view your collections in the side panel, rename projects, move or delete links, delete projects and export individual projects or your entire collection. Deleting a project also deletes its saved links. Uninstalling LinkYard removes its extension storage from Chrome.
+You can view your collections in the side panel, rename projects, move or delete links, delete projects and export individual projects. Deleting a project also deletes its saved links. Uninstalling LinkYard removes its extension storage from Chrome.
 
 Deleting data in LinkYard or uninstalling it does not delete files you previously exported, copies on the clipboard, or backups made outside the extension. Those copies must be removed separately. The developer cannot retrieve or recover collections from your device through LinkYard.
 
